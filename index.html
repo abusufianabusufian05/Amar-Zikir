@@ -1,115 +1,149 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>জিকির - দৈনিক জিকির ও ডিজিটাল তাসবিহ</title>
-<meta name="description" content="দৈনিক জিকির, আরবি, বাংলা উচ্চারণ ও অর্থসহ। ফ্রি ডিজিটাল তাসবিহ কাউন্টার।">
-<style>
-  :root { --bg:#f5faf6; --card:#ffffff; --text:#1c2b22; --muted:#5d6f64; --green:#1b7a4b; --gold:#b8892b; --line:#dbe7de; }
-  body.dark { --bg:#0f1a14; --card:#17261d; --text:#e8f1ea; --muted:#9bb0a2; --green:#3fbf84; --gold:#e0b657; --line:#25392c; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-  header { background:var(--green); color:#fff; padding:16px; display:flex; justify-content:space-between; align-items:center; }
-  header h1 { margin:0; font-size:20px; }
-  header button { background:rgba(255,255,255,.2); color:#fff; border:0; border-radius:8px; padding:6px 12px; font-size:14px; }
-  main { max-width:640px; margin:0 auto; padding:16px; }
-  h2 { font-size:18px; color:var(--green); margin:24px 0 10px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:12px; }
-  .ar { font-family:"Amiri","Noto Naskh Arabic","Scheherazade New",serif; font-size:28px; direction:rtl; text-align:center; line-height:1.9; }
-  .pron { text-align:center; color:var(--gold); font-weight:600; }
-  .mean { text-align:center; color:var(--muted); font-size:14px; }
-  .counter { text-align:center; }
-  .count { font-size:64px; font-weight:700; color:var(--green); }
-  .tap { width:180px; height:180px; border-radius:50%; border:0; background:var(--green); color:#fff; font-size:22px; font-weight:700; box-shadow:0 6px 18px rgba(0,0,0,.2); }
-  .tap:active { transform:scale(.96); }
-  .row { display:flex; gap:8px; justify-content:center; margin-top:14px; flex-wrap:wrap; }
-  .row button { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 14px; font-size:14px; }
-  .row button.on { background:var(--gold); color:#fff; border-color:var(--gold); }
-  .item { cursor:pointer; }
-  .item.sel { border-color:var(--green); box-shadow:0 0 0 2px var(--green) inset; }
-  footer { text-align:center; color:var(--muted); font-size:13px; padding:24px 16px 40px; }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>নূর - ইসলামিক সঙ্গী</title>
+<meta name="description" content="কুরআন (আরবি ও বাংলা), নামাজের সময়, মাসনুন দুয়া, জিকির, তাসবিহ ও কিবলা - ফ্রি ইসলামিক অ্যাপ।">
+<meta name="theme-color" content="#0a3d2f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>🌙 জিকির</h1>
-  <button id="theme">ডার্ক মোড</button>
-</header>
-
-<main>
-  <h2>ডিজিটাল তাসবিহ</h2>
-  <div class="card counter">
-    <div class="ar" id="curAr"></div>
-    <div class="pron" id="curPron"></div>
-    <div class="count" id="count">0</div>
-    <div class="mean" id="target">লক্ষ্য: ৩৩</div>
-    <p><button class="tap" id="tap">গণনা</button></p>
-    <div class="row" id="targets">
-      <button data-t="33" class="on">৩৩</button>
-      <button data-t="99">৯৯</button>
-      <button data-t="100">১০০</button>
-      <button id="reset">রিসেট</button>
+<div id="app">
+  <header class="top">
+    <div>
+      <div class="brand">নূর</div>
+      <div class="hijri" id="hijri"></div>
     </div>
+    <button class="icon-btn" id="btnSettings" aria-label="সেটিংস">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- হোম -->
+    <section class="tab active" id="tab-home">
+      <div class="hero">
+        <button class="city-btn" id="cityBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span id="cityName">ঢাকা</span>
+        </button>
+        <div class="next-label">পরবর্তী ওয়াক্ত</div>
+        <div class="next-name" id="nextName">-</div>
+        <div class="countdown num" id="countdown">--:--:--</div>
+        <div class="next-time" id="nextTime"></div>
+      </div>
+
+      <div class="sec-title"><h2>আজকের সময়সূচি</h2><small id="todayDate"></small></div>
+      <div class="card times" id="times"></div>
+      <p class="note">সেহরির শেষ সময় ফজরের শুরু, ইফতার মাগরিবের শুরু। আপনার এলাকার মসজিদের সময়ের সাথে কয়েক মিনিট পার্থক্য হতে পারে।</p>
+
+      <button class="card promo" id="continueCard" hidden>
+        <div class="lbl">কুরআন পড়া চালিয়ে যান</div>
+        <div class="ttl" id="contTitle"></div>
+        <div class="bn-tr" id="contSub"></div>
+      </button>
+
+      <div class="card promo" id="dailyDua">
+        <div class="lbl">আজকের দুয়া</div>
+        <div class="ttl" id="dailyTitle"></div>
+        <div class="ar" id="dailyAr"></div>
+        <div class="bn-tr" id="dailyBn"></div>
+      </div>
+    </section>
+
+    <!-- কুরআন -->
+    <section class="tab" id="tab-quran">
+      <input class="search" id="surahSearch" placeholder="সূরা খুঁজুন (নাম বা নম্বর)" aria-label="সূরা খুঁজুন">
+      <div class="card" id="surahList"><div class="empty">লোড হচ্ছে...</div></div>
+    </section>
+
+    <!-- দুয়া -->
+    <section class="tab" id="tab-dua">
+      <div class="chips" id="duaChips"></div>
+      <div id="duaList"></div>
+    </section>
+
+    <!-- তাসবিহ -->
+    <section class="tab" id="tab-tasbih">
+      <div style="display:flex;justify-content:center;margin-top:6px"><select id="zikrSel" aria-label="জিকির বাছাই"></select></div>
+      <div class="ar tas-ar" id="tasAr" style="text-align:center"></div>
+      <div class="tasbih-wrap">
+        <button class="tas-btn" id="tasBtn" aria-label="গণনা করুন">
+          <div><div class="tas-count num" id="tasCount">০</div><div class="tas-sub num" id="tasSub"></div></div>
+        </button>
+      </div>
+      <div class="tas-ring"><i id="tasBar"></i></div>
+      <div class="tas-actions">
+        <select id="tasTarget" aria-label="লক্ষ্য"><option value="33">লক্ষ্য ৩৩</option><option value="34">লক্ষ্য ৩৪</option><option value="100">লক্ষ্য ১০০</option><option value="0">লক্ষ্য ছাড়া</option></select>
+        <button class="ghost" id="tasReset">রিসেট</button>
+      </div>
+      <p class="note" style="text-align:center">মোট গণনা: <span class="num" id="tasTotal">০</span></p>
+    </section>
+
+    <!-- কিবলা -->
+    <section class="tab" id="tab-qibla">
+      <div class="compass">
+        <svg id="dial" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="94" fill="var(--surface)" stroke="var(--gold)" stroke-width="2"/>
+          <circle cx="100" cy="100" r="82" fill="none" stroke="var(--line)" stroke-width="1"/>
+          <g stroke="var(--muted)" stroke-width="1" id="ticks"></g>
+          <text x="100" y="26" text-anchor="middle" fill="var(--gold)" font-size="14" font-weight="700" font-family="Hind Siliguri">উ</text>
+          <text x="177" y="105" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="Hind Siliguri">পূ</text>
+          <text x="100" y="184" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="Hind Siliguri">দ</text>
+          <text x="23" y="105" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="Hind Siliguri">প</text>
+          <g id="needle">
+            <path d="M100 38 L108 100 L100 92 L92 100 Z" fill="var(--gold)"/>
+            <rect x="94" y="22" width="12" height="12" rx="2" fill="#111" stroke="var(--gold)"/>
+            <circle cx="100" cy="100" r="5" fill="var(--emerald)" stroke="var(--gold)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="q-deg num" id="qDeg">-</div>
+      <div class="q-note" id="qNote">আপনার অবস্থান থেকে কাবার দিক</div>
+      <button class="primary" id="compassBtn">লাইভ কম্পাস চালু করুন</button>
+      <p class="note" style="text-align:center">লাইভ কম্পাস ফোনের সেন্সরে চলে। মোবাইল ধাতব বস্তু ও চুম্বক থেকে দূরে রাখুন।</p>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="প্রধান মেনু"><div class="in">
+    <button data-tab="home" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>নামাজ</button>
+    <button data-tab="quran"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></svg>কুরআন</button>
+    <button data-tab="dua"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>দুয়া</button>
+    <button data-tab="tasbih"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="1.5"/><circle cx="12" cy="20" r="1.5"/><circle cx="4" cy="12" r="1.5"/><circle cx="20" cy="12" r="1.5"/></svg>তাসবিহ</button>
+    <button data-tab="qibla"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>কিবলা</button>
+  </div></nav>
+</div>
+
+<!-- সূরা পড়ার পর্দা -->
+<div class="reader" id="reader"><div class="reader-in">
+  <div class="reader-bar">
+    <button class="icon-btn" id="rBack" aria-label="পেছনে"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    <div class="ttl" id="rTitle"></div>
+    <button class="icon-btn" id="rSmall" aria-label="ছোট করুন" style="font-size:13px">A-</button>
+    <button class="icon-btn" id="rBig" aria-label="বড় করুন" style="font-size:17px">A+</button>
   </div>
+  <div id="rBody"></div>
+</div></div>
 
-  <h2>জিকির তালিকা (ট্যাপ করে বেছে নিন)</h2>
-  <div id="list"></div>
-</main>
+<dialog id="settings">
+  <h2>সেটিংস</h2>
+  <label>শহর / জেলা<select id="setCity"></select></label>
+  <button class="ghost" id="useGps" style="margin-bottom:14px">আমার অবস্থান (GPS) ব্যবহার করুন</button>
+  <label>আসরের নিয়ম<select id="setAsr"><option value="2">হানাফী (বাংলাদেশে প্রচলিত)</option><option value="1">শাফেয়ী / মালেকী / হাম্বলী</option></select></label>
+  <label>হিজরি তারিখ সমন্বয়<select id="setHijri"><option value="0">সৌদি হিসাব (০)</option><option value="-1">১ দিন পেছনে (বাংলাদেশে সাধারণত)</option></select></label>
+  <label>থিম<select id="setTheme"><option value="auto">ডিভাইস অনুযায়ী</option><option value="light">লাইট</option><option value="dark">ডার্ক</option></select></label>
+  <button class="primary" id="closeSet" style="margin-top:6px">ঠিক আছে</button>
+</dialog>
 
-<footer>
-  আল্লাহ কবুল করুন। আমিন।<br>
-  Made by Abu Sufian
-</footer>
-
-<script>
-const ZIKR = [
-  {ar:"سُبْحَانَ اللّٰهِ", pron:"সুবহানাল্লাহ", mean:"আল্লাহ পবিত্র"},
-  {ar:"اَلْحَمْدُ لِلّٰهِ", pron:"আলহামদুলিল্লাহ", mean:"সমস্ত প্রশংসা আল্লাহর জন্য"},
-  {ar:"اللّٰهُ أَكْبَرُ", pron:"আল্লাহু আকবার", mean:"আল্লাহ সবচেয়ে বড়"},
-  {ar:"لَا إِلٰهَ إِلَّا اللّٰهُ", pron:"লা ইলাহা ইল্লাল্লাহ", mean:"আল্লাহ ছাড়া কোনো ইলাহ নেই"},
-  {ar:"أَسْتَغْفِرُ اللّٰهَ", pron:"আস্তাগফিরুল্লাহ", mean:"আমি আল্লাহর কাছে ক্ষমা চাই"},
-  {ar:"سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ", pron:"সুবহানাল্লাহি ওয়া বিহামদিহি", mean:"আল্লাহ পবিত্র, তাঁর প্রশংসাসহ"},
-  {ar:"سُبْحَانَ اللّٰهِ الْعَظِيمِ", pron:"সুবহানাল্লাহিল আযীম", mean:"মহান আল্লাহ পবিত্র"},
-  {ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ", pron:"লা হাওলা ওয়ালা কুওয়াতা ইল্লা বিল্লাহ", mean:"আল্লাহর সাহায্য ছাড়া কোনো শক্তি ও সামর্থ্য নেই"},
-  {ar:"اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ", pron:"আল্লাহুম্মা সাল্লি আলা মুহাম্মাদ", mean:"হে আল্লাহ, মুহাম্মাদ ﷺ-এর ওপর রহমত বর্ষণ করুন"}
-];
-const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
-let st = {i:0, target:33, counts:{}};
-try { st = Object.assign(st, JSON.parse(localStorage.getItem("zikir")||"{}")); } catch(e){}
-const save = () => { try { localStorage.setItem("zikir", JSON.stringify(st)); } catch(e){} };
-
-const list = document.getElementById("list");
-ZIKR.forEach((z,i) => {
-  const d = document.createElement("div");
-  d.className = "card item"; d.dataset.i = i;
-  d.innerHTML = `<div class="ar">${z.ar}</div><div class="pron">${z.pron}</div><div class="mean">${z.mean}</div>`;
-  d.onclick = () => { st.i = i; save(); render(); window.scrollTo({top:0, behavior:"smooth"}); };
-  list.appendChild(d);
-});
-
-function render() {
-  const z = ZIKR[st.i];
-  document.getElementById("curAr").textContent = z.ar;
-  document.getElementById("curPron").textContent = z.pron;
-  document.getElementById("count").textContent = bn(st.counts[st.i]||0);
-  document.getElementById("target").textContent = "লক্ষ্য: " + bn(st.target);
-  document.querySelectorAll(".item").forEach(e => e.classList.toggle("sel", +e.dataset.i === st.i));
-  document.querySelectorAll("#targets button[data-t]").forEach(b => b.classList.toggle("on", +b.dataset.t === st.target));
-}
-document.getElementById("tap").onclick = () => {
-  st.counts[st.i] = (st.counts[st.i]||0) + 1;
-  if (navigator.vibrate) navigator.vibrate(st.counts[st.i] % st.target === 0 ? [200,100,200] : 15);
-  save(); render();
-};
-document.getElementById("reset").onclick = () => { st.counts[st.i] = 0; save(); render(); };
-document.querySelectorAll("#targets button[data-t]").forEach(b => b.onclick = () => { st.target = +b.dataset.t; save(); render(); });
-
-const themeBtn = document.getElementById("theme");
-function applyTheme(dark){ document.body.classList.toggle("dark", dark); themeBtn.textContent = dark ? "লাইট মোড" : "ডার্ক মোড"; try{localStorage.setItem("zikir-dark", dark?"1":"0");}catch(e){} }
-themeBtn.onclick = () => applyTheme(!document.body.classList.contains("dark"));
-try { applyTheme(localStorage.getItem("zikir-dark")==="1"); } catch(e){}
-render();
-</script>
+<script src="prayer.js"></script>
+<script src="duas.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
